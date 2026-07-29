@@ -1,0 +1,68 @@
+name: 构建 macOS 安装包
+
+on:
+  push:
+    branches:
+      - main
+      - "codex/**"
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-26:
+    name: macOS 26 安装包
+    runs-on: macos-26
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 构建 DMG
+        run: bash scripts/build-dmg.sh
+
+      - name: 上传安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: SuperRightClick-AppleSilicon
+          path: build/SuperRightClick-AppleSilicon.dmg
+          if-no-files-found: error
+
+      - name: 发布 GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "${GITHUB_REF_NAME}"
+          build/SuperRightClick-AppleSilicon.dmg
+          --title "${GITHUB_REF_NAME}"
+          --generate-notes
+
+  check-macos-27:
+    name: macOS 27 兼容性预检
+    runs-on: xcode-27
+    continue-on-error: true
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 使用 Xcode 27 编译
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project SuperRightClick.xcodeproj \
+            -scheme SuperRightClick \
+            -configuration Release \
+            -destination "platform=macOS,arch=arm64" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
