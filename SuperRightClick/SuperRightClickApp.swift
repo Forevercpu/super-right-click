@@ -5,7 +5,7 @@ struct SuperRightClickApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        MenuBarExtra("超级右键", systemImage: "cursorarrow.click.2") {
+        MenuBarExtra("SuperRightClick", systemImage: "cursorarrow.click.2") {
             SettingsLink {
                 Label("设置与安装说明", systemImage: "gearshape")
             }
@@ -28,4 +28,3 @@ struct SuperRightClickApp: App {
         }
     }
 }
-

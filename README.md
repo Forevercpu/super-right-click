@@ -1,4 +1,4 @@
-# 超级右键
+# SuperRightClick
 
 面向 Apple Silicon Mac 的 Finder 右键菜单增强工具，当前目标系统为 macOS 26，并通过 Xcode 27 预览环境持续检查 macOS 27 兼容性。
 
@@ -23,4 +23,3 @@
 - Apple Silicon Mac
 - macOS 15 或更高版本
 - 重点适配 macOS 26 / 27
-

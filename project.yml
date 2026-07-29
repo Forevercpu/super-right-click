@@ -31,6 +31,7 @@ targets:
     settings:
       base:
         CODE_SIGN_ENTITLEMENTS: SuperRightClick/SuperRightClick.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_FILE: SuperRightClick/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.forevercpu.SuperRightClick
         PRODUCT_NAME: SuperRightClick

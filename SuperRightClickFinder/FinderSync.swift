@@ -18,8 +18,8 @@ final class FinderSync: FIFinderSync {
         let hasSelection = !selection.isEmpty
 
         let menu = NSMenu(title: "")
-        let root = NSMenuItem(title: "超级右键", action: nil, keyEquivalent: "")
-        let rootMenu = NSMenu(title: "超级右键")
+        let root = NSMenuItem(title: "SuperRightClick", action: nil, keyEquivalent: "")
+        let rootMenu = NSMenu(title: "SuperRightClick")
 
         rootMenu.addItem(submenuItem(title: "新建文件", menu: newFileMenu()))
         rootMenu.addItem(submenuItem(title: "复制", menu: copyInfoMenu()))
@@ -272,4 +272,3 @@ final class FinderSync: FIFinderSync {
         NSWorkspace.shared.open(url)
     }
 }
-

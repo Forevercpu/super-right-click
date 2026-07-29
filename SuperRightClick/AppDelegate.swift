@@ -3,6 +3,7 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApplication.shared.setActivationPolicy(.accessory)
+        ExtensionManager.registerExtension()
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
@@ -13,4 +14,3 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 }
-
