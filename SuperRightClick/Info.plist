@@ -39,5 +39,148 @@
 	<true/>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 新建 TXT</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>new-txt</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 新建 Word</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>new-docx</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 新建 Excel</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>new-xlsx</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 复制完整路径</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>copy-path</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 复制文件名</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>copy-name</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 在终端中打开</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>open-terminal</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 使用 VS Code 打开</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>open-vscode</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 使用 Trae 打开</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>open-trae</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 使用 IDEA 打开</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>open-idea</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 移动到…</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>move-choose</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 复制到…</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>copy-choose</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 切换隐藏文件</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>toggle-hidden</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 剪切</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>cut</string>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict><key>default</key><string>SuperRightClick · 粘贴到这里</string></dict>
+			<key>NSMessage</key><string>performService</string>
+			<key>NSPortName</key><string>SuperRightClick</string>
+			<key>NSRequiredContext</key>
+			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+			<key>NSUserData</key><string>paste</string>
+		</dict>
+	</array>
 </dict>
 </plist>

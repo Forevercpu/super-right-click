@@ -1,6 +1,8 @@
 # SuperRightClick
 
-面向 Apple Silicon Mac 的 Finder 右键菜单增强工具，当前目标系统为 macOS 26，并通过 Xcode 27 预览环境持续检查 macOS 27 兼容性。
+面向 Apple Silicon Mac 的 Finder 右键服务增强工具，当前目标系统为 macOS 26，并通过 Xcode 27 环境持续检查 macOS 27 兼容性。
+
+从 0.2.0 起，项目使用 macOS 原生 Services 实现右键操作，不再依赖需要 Developer ID 签名的 Finder Sync Extension。
 
 ## 第一版功能
 
@@ -8,7 +10,7 @@
 - 复制完整路径、复制文件名
 - 在当前目录打开终端
 - 使用 Visual Studio Code、Trae、IntelliJ IDEA 打开
-- 快速移动或复制到桌面、文稿、下载或手动选择的目录
+- 快速移动或复制到手动选择的目录
 - 切换 Finder 隐藏文件显示
 - 剪切与粘贴文件
 

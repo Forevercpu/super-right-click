@@ -7,7 +7,6 @@ BUILD_ROOT="$PROJECT_ROOT/build"
 DERIVED_DATA="$BUILD_ROOT/DerivedData"
 PRODUCTS_DIRECTORY="$DERIVED_DATA/Build/Products/Release"
 APP_PATH="$PRODUCTS_DIRECTORY/SuperRightClick.app"
-EXTENSION_PATH="$APP_PATH/Contents/PlugIns/SuperRightClickFinder.appex"
 STAGING_DIRECTORY="$BUILD_ROOT/dmg"
 DMG_PATH="$BUILD_ROOT/SuperRightClick-AppleSilicon.dmg"
 
@@ -28,13 +27,6 @@ xcodebuild \
   build
 
 test -d "$APP_PATH"
-test -d "$EXTENSION_PATH"
-
-codesign \
-  --force \
-  --sign - \
-  --entitlements "$PROJECT_ROOT/SuperRightClickFinder/SuperRightClickFinder.entitlements" \
-  "$EXTENSION_PATH"
 
 codesign \
   --force \
@@ -57,4 +49,3 @@ hdiutil create \
   "$DMG_PATH"
 
 echo "$DMG_PATH"
-

@@ -3,7 +3,8 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApplication.shared.setActivationPolicy(.accessory)
-        ExtensionManager.registerExtension()
+        NSApplication.shared.servicesProvider = ServiceProvider.shared
+        ServiceManager.refresh()
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {

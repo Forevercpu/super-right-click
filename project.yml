@@ -16,7 +16,7 @@ settings:
     ENABLE_HARDENED_RUNTIME: NO
     GENERATE_INFOPLIST_FILE: NO
     MACOSX_DEPLOYMENT_TARGET: "15.0"
-    MARKETING_VERSION: 0.1.0
+    MARKETING_VERSION: 0.2.0
     SWIFT_STRICT_CONCURRENCY: targeted
     SWIFT_VERSION: "6.0"
 
@@ -35,34 +35,11 @@ targets:
         INFOPLIST_FILE: SuperRightClick/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.forevercpu.SuperRightClick
         PRODUCT_NAME: SuperRightClick
-    dependencies:
-      - target: SuperRightClickFinder
-        embed: true
-        codeSign: true
-
-  SuperRightClickFinder:
-    type: app-extension
-    platform: macOS
-    sources:
-      - path: SuperRightClickFinder
-    info:
-      path: SuperRightClickFinder/Info.plist
-    settings:
-      base:
-        APPLICATION_EXTENSION_API_ONLY: YES
-        CODE_SIGN_ENTITLEMENTS: SuperRightClickFinder/SuperRightClickFinder.entitlements
-        INFOPLIST_FILE: SuperRightClickFinder/Info.plist
-        PRODUCT_BUNDLE_IDENTIFIER: com.forevercpu.SuperRightClick.FinderExtension
-        PRODUCT_MODULE_NAME: SuperRightClickFinder
-        PRODUCT_NAME: SuperRightClickFinder
-        SKIP_INSTALL: YES
-
 schemes:
   SuperRightClick:
     build:
       targets:
         SuperRightClick: all
-        SuperRightClickFinder: all
     run:
       config: Debug
     archive:

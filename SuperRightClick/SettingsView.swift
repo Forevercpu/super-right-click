@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 struct SettingsView: View {
-    @State private var extensionStatus = ExtensionManager.registrationStatus()
+    @State private var didRefreshServices = false
 
     private let featureRows = [
         ("doc.badge.plus", "新建文件", "TXT、Word、Excel"),
@@ -30,39 +30,24 @@ struct SettingsView: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 12) {
-                Text("首次安装")
+                Text("右键服务")
                     .font(.headline)
 
-                Text("点击下方按钮注册并启用扩展，然后重启 Finder。如果菜单仍未出现，请前往“系统设置 → 通用 → 登录项与扩展 → Finder”手动开启“SuperRightClick”。")
+                Text("把 App 放入“应用程序”并启动一次。随后在 Finder 中选中文件或文件夹，右键打开“服务”，即可看到以“SuperRightClick ·”开头的操作。")
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(.secondary)
 
-                HStack {
-                    Button("注册、启用并重启 Finder") {
-                        ExtensionManager.enableAndRestartFinder()
-                        extensionStatus = ExtensionManager.registrationStatus()
-                    }
+                Button("刷新右键服务") {
+                    ServiceManager.refresh()
+                    didRefreshServices = true
+                }
                     .buttonStyle(.borderedProminent)
 
-                    Button("打开扩展设置") {
-                        ExtensionManager.openSystemSettings()
-                    }
+                if didRefreshServices {
+                    Label("已请求系统重新加载服务菜单", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                        .font(.callout)
                 }
-
-                HStack(spacing: 6) {
-                    Text("扩展状态：")
-                        .foregroundStyle(.secondary)
-                    Text(extensionStatus)
-                        .fontWeight(.medium)
-                    Button {
-                        extensionStatus = ExtensionManager.registrationStatus()
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .buttonStyle(.plain)
-                    .help("刷新扩展状态")
-                }
-                .font(.callout)
             }
 
             Divider()
@@ -91,6 +76,6 @@ struct SettingsView: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(24)
-        .frame(width: 500, height: 540)
+        .frame(width: 500, height: 520)
     }
 }

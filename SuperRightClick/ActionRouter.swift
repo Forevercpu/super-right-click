@@ -13,44 +13,56 @@ final class ActionRouter {
             return
         }
 
+        handle(
+            action: request.action,
+            items: request.items,
+            target: request.target
+        )
+    }
+
+    func handle(action: String, items: [URL], target: URL?) {
         do {
-            switch request.action {
+            switch action {
             case "new-txt":
-                try fileActions.createTextFile(in: requiredTarget(request))
+                try fileActions.createTextFile(in: requiredTarget(target))
             case "new-docx":
-                try fileActions.createWordFile(in: requiredTarget(request))
+                try fileActions.createWordFile(in: requiredTarget(target))
             case "new-xlsx":
-                try fileActions.createExcelFile(in: requiredTarget(request))
+                try fileActions.createExcelFile(in: requiredTarget(target))
+            case "copy-path":
+                try fileActions.copyPaths(items)
+            case "copy-name":
+                try fileActions.copyNames(items)
             case "open-terminal":
-                try fileActions.openTerminal(at: requiredTarget(request))
+                try fileActions.openTerminal(at: requiredTarget(target))
             case "open-vscode":
-                try fileActions.open(request.items, with: .visualStudioCode)
+                try fileActions.open(items, with: .visualStudioCode)
             case "open-trae":
-                try fileActions.open(request.items, with: .trae)
+                try fileActions.open(items, with: .trae)
             case "open-idea":
-                try fileActions.open(request.items, with: .intelliJIdea)
+                try fileActions.open(items, with: .intelliJIdea)
             case "move-desktop":
-                try fileActions.transfer(request.items, to: .desktopDirectory, operation: .move)
+                try fileActions.transfer(items, to: .desktopDirectory, operation: .move)
             case "move-documents":
-                try fileActions.transfer(request.items, to: .documentDirectory, operation: .move)
+                try fileActions.transfer(items, to: .documentDirectory, operation: .move)
             case "move-downloads":
-                try fileActions.transfer(request.items, to: .downloadsDirectory, operation: .move)
+                try fileActions.transfer(items, to: .downloadsDirectory, operation: .move)
             case "copy-desktop":
-                try fileActions.transfer(request.items, to: .desktopDirectory, operation: .copy)
+                try fileActions.transfer(items, to: .desktopDirectory, operation: .copy)
             case "copy-documents":
-                try fileActions.transfer(request.items, to: .documentDirectory, operation: .copy)
+                try fileActions.transfer(items, to: .documentDirectory, operation: .copy)
             case "copy-downloads":
-                try fileActions.transfer(request.items, to: .downloadsDirectory, operation: .copy)
+                try fileActions.transfer(items, to: .downloadsDirectory, operation: .copy)
             case "move-choose":
-                try fileActions.chooseDestinationAndTransfer(request.items, operation: .move)
+                try fileActions.chooseDestinationAndTransfer(items, operation: .move)
             case "copy-choose":
-                try fileActions.chooseDestinationAndTransfer(request.items, operation: .copy)
+                try fileActions.chooseDestinationAndTransfer(items, operation: .copy)
             case "toggle-hidden":
                 try fileActions.toggleHiddenFiles()
             case "cut":
-                try fileActions.cut(request.items)
+                try fileActions.cut(items)
             case "paste":
-                try fileActions.paste(into: requiredTarget(request))
+                try fileActions.paste(into: requiredTarget(target))
             default:
                 break
             }
@@ -59,8 +71,8 @@ final class ActionRouter {
         }
     }
 
-    private func requiredTarget(_ request: ActionRequest) throws -> URL {
-        guard let target = request.target else {
+    private func requiredTarget(_ target: URL?) throws -> URL {
+        guard let target else {
             throw FileActionError.missingTarget
         }
         return target
@@ -77,4 +89,3 @@ final class ActionRouter {
         alert.runModal()
     }
 }
-

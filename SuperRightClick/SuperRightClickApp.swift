@@ -12,8 +12,8 @@ struct SuperRightClickApp: App {
 
             Divider()
 
-            Button("重新启用 Finder 扩展") {
-                ExtensionManager.enableAndRestartFinder()
+            Button("刷新右键服务") {
+                ServiceManager.refresh()
             }
 
             Divider()

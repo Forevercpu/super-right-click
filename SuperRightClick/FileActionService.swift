@@ -41,6 +41,20 @@ final class FileActionService {
         try officeBuilder.createExcelWorkbook(at: destination)
     }
 
+    func copyPaths(_ items: [URL]) throws {
+        try copyText(
+            from: items,
+            transform: \.path
+        )
+    }
+
+    func copyNames(_ items: [URL]) throws {
+        try copyText(
+            from: items,
+            transform: \.lastPathComponent
+        )
+    }
+
     func openTerminal(at url: URL) throws {
         let directory = normalizedDirectory(url)
         guard let terminalURL = NSWorkspace.shared.urlForApplication(
@@ -158,6 +172,22 @@ final class FileActionService {
         _ = try? SystemCommand.run("/usr/bin/killall", arguments: ["Finder"])
     }
 
+    private func copyText(
+        from items: [URL],
+        transform: KeyPath<URL, String>
+    ) throws {
+        guard !items.isEmpty else {
+            throw FileActionError.noSelectedItems
+        }
+
+        let text = items
+            .map { $0[keyPath: transform] }
+            .joined(separator: "\n")
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
+    }
+
     private func transfer(
         _ items: [URL],
         to destinationDirectory: URL,
@@ -235,4 +265,3 @@ final class FileActionService {
         return directory.appendingPathComponent("\(UUID().uuidString)-\(fileName)")
     }
 }
-
