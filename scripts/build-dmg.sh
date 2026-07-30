@@ -28,6 +28,13 @@ xcodebuild \
 
 test -d "$APP_PATH"
 
+# 确认最终 App 的 Info.plist 确实包含全部右键服务声明。
+SERVICE_COUNT="$(
+  /usr/libexec/PlistBuddy -c "Print :NSServices" "$APP_PATH/Contents/Info.plist" |
+    /usr/bin/grep -c "NSMessage = performService"
+)"
+test "$SERVICE_COUNT" -eq 14
+
 codesign \
   --force \
   --sign - \

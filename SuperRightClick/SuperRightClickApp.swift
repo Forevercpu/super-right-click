@@ -13,7 +13,7 @@ struct SuperRightClickApp: App {
             Divider()
 
             Button("刷新右键服务") {
-                ServiceManager.refresh()
+                ServiceManager.refresh(force: true)
             }
 
             Divider()

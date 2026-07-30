@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @State private var didRefreshServices = false
+    @State private var serviceRefreshSucceeded = false
 
     private let featureRows = [
         ("doc.badge.plus", "新建文件", "TXT、Word、Excel"),
@@ -38,14 +39,21 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
 
                 Button("刷新右键服务") {
-                    ServiceManager.refresh()
+                    serviceRefreshSucceeded = ServiceManager.refresh(force: true)
                     didRefreshServices = true
                 }
                     .buttonStyle(.borderedProminent)
 
                 if didRefreshServices {
-                    Label("已请求系统重新加载服务菜单", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                    Label(
+                        serviceRefreshSucceeded
+                            ? "已强制登记 App，请在 Finder“服务”中验证"
+                            : "系统登记命令未成功，请确认 App 位于“应用程序”",
+                        systemImage: serviceRefreshSucceeded
+                            ? "checkmark.circle.fill"
+                            : "exclamationmark.triangle.fill"
+                    )
+                        .foregroundStyle(serviceRefreshSucceeded ? .green : .orange)
                         .font(.callout)
                 }
             }

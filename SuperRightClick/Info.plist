@@ -47,7 +47,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>new-txt</string>
 		</dict>
@@ -57,7 +57,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>new-docx</string>
 		</dict>
@@ -67,7 +67,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>new-xlsx</string>
 		</dict>
@@ -77,7 +77,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>copy-path</string>
 		</dict>
@@ -87,7 +87,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>copy-name</string>
 		</dict>
@@ -97,7 +97,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>open-terminal</string>
 		</dict>
@@ -107,7 +107,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>open-vscode</string>
 		</dict>
@@ -117,7 +117,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>open-trae</string>
 		</dict>
@@ -127,7 +127,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>open-idea</string>
 		</dict>
@@ -137,7 +137,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>move-choose</string>
 		</dict>
@@ -147,7 +147,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>copy-choose</string>
 		</dict>
@@ -157,7 +157,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>toggle-hidden</string>
 		</dict>
@@ -167,7 +167,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>cut</string>
 		</dict>
@@ -177,7 +177,7 @@
 			<key>NSMessage</key><string>performService</string>
 			<key>NSPortName</key><string>SuperRightClick</string>
 			<key>NSRequiredContext</key>
-			<dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
+			<dict/>
 			<key>NSSendFileTypes</key><array><string>public.item</string></array>
 			<key>NSUserData</key><string>paste</string>
 		</dict>
