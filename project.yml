@@ -26,8 +26,6 @@ targets:
     platform: macOS
     sources:
       - path: SuperRightClick
-    info:
-      path: SuperRightClick/Info.plist
     settings:
       base:
         CODE_SIGN_ENTITLEMENTS: SuperRightClick/SuperRightClick.entitlements
